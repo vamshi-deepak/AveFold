@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vamshi Deepak Bachu — aspiring software engineer and full stack developer.">
+  <meta name="color-scheme" content="light dark">
+  <title>Vamshi Deepak Bachu | Developer Portfolio</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f4; --surface: #fff; --ink: #172b32; --muted: #50656c;
+      --line: #dce4e3; --accent: #006c60; --soft: #e3f3ee; --chip: #edf2f1;
+      --shadow: 0 8px 28px #183e3a0a; --focus: #008976;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101b20; --surface: #19282e; --ink: #e7f1ef; --muted: #a9bec2;
+      --line: #30444a; --accent: #7ce1c6; --soft: #203e3b; --chip: #24363c;
+      --shadow: 0 8px 28px #0002; --focus: #7ce1c6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, summary { font: inherit; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    svg { display: block; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .skip { position: absolute; left: 12px; top: -80px; z-index: 5; background: var(--surface); padding: 10px 16px; border-radius: 8px; }
+    .skip:focus { top: 10px; }
+    .wrap { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 740; letter-spacing: -.04em; font-size: 19px; }
+    .brand-mark { width: 39px; height: 39px; border-radius: 12px; background: #123d3a; color: #a5f1d8; display: grid; place-items: center; }
+    .brand-mark .icon { width: 25px; height: 25px; stroke-width: 2; }
+    .header-actions, .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 620; color: var(--muted); }
+    .nav a:hover, .social a:hover { color: var(--accent); }
+    .theme-toggle {
+      display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer;
+      color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      transition: background .2s, transform .2s;
+    }
+    .theme-toggle:hover { background: var(--soft); transform: translateY(-2px); }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+    main { padding: 32px 0 42px; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden; border-radius: 28px;
+      background: radial-gradient(ellipse at 88% 10%, #245b57 0%, transparent 48%),
+        linear-gradient(115deg, #102d35 0%, #143940 58%, #164842 100%);
+      color: #f2faf7; border: 1px solid #28504e;
+      display: grid; grid-template-columns: 1.35fr .85fr; align-items: center;
+      min-height: 365px; box-shadow: 0 16px 36px #123e3920;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .19;
+      background-image: linear-gradient(#8ecdbb33 1px, transparent 1px), linear-gradient(90deg, #8ecdbb33 1px, transparent 1px);
+      background-size: 34px 34px; mask-image: linear-gradient(90deg, transparent 12%, #000 100%);
+    }
+    .hero-copy { padding: 40px 0 40px 42px; position: relative; z-index: 1; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .hero .eyebrow { color: #a7e8d0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #89e8c5; box-shadow: 0 0 0 4px #89e8c522; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(40px, 5.4vw, 70px); line-height: 1.04; letter-spacing: -.065em; font-weight: 760; margin: 19px 0 12px; }
+    .role { font-size: clamp(16px, 2vw, 22px); font-weight: 570; color: #a9e8d3; letter-spacing: -.025em; }
+    .intro { max-width: 570px; color: #d2e5e1; font-size: 16px; margin-top: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border-radius: 11px; padding: 10px 16px; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #a5efd3; color: #10362e; }
+    .btn-primary:hover { background: #c2f9e4; }
+    .btn-secondary { color: #effaf5; border: 1px solid #70918c; background: #ffffff09; }
+    .btn-secondary:hover { background: #ffffff16; }
+    .btn .icon { width: 17px; height: 17px; }
+    .contact-dialog {
+      width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px);
+      padding: 24px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px #0003;
+    }
+    .contact-dialog::backdrop { background: #102d3580; }
+    .contact-dialog p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+    .contact-dialog input {
+      width: 100%; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--chip); color: var(--ink); font: inherit;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .contact-actions .btn, .contact-close {
+      border: 1px solid var(--line); background: var(--soft); color: var(--accent); cursor: pointer;
+    }
+    .contact-close { margin-top: 14px; padding: 6px 10px; border-radius: 9px; font: inherit; }
+    .contact-dialog .copy-status { min-height: 1.5em; font-size: 14px; }
+    .hero-art { position: relative; width: 100%; max-width: 420px; margin: auto; aspect-ratio: 1; display: grid; place-items: center; }
+    .orbit { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .terminal {
+      width: 46%; aspect-ratio: 1.2; border: 1px solid #6ca89a; border-radius: 17px;
+      background: linear-gradient(145deg, #315e57, #183d3b); box-shadow: 0 14px 35px #071e2580, inset 0 1px 0 #a6dfc85c;
+      transform: rotate(-8deg); display: flex; flex-direction: column; overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+    .terminal-top { height: 25%; display: flex; align-items: center; gap: 5px; padding: 0 12%; border-bottom: 1px solid #80b7a74d; }
+    .terminal-top i { width: 5px; height: 5px; background: #a1e7cc; border-radius: 50%; }
+    .terminal-top i:nth-child(2) { opacity: .65; } .terminal-top i:nth-child(3) { opacity: .4; }
+    .terminal-code { flex: 1; display: grid; place-items: center; color: #a9f6d6; font: 600 clamp(28px, 4vw, 50px)/1 ui-monospace, Consolas, monospace; letter-spacing: -.12em; padding-right: .12em; }
+    .art-label { position: absolute; bottom: 13%; right: 4%; font: 600 10px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; color: #a5d5c8; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-7px) rotate(-5deg); } }
+    .content-grid { display: grid; grid-template-columns: minmax(240px, .78fr) minmax(0, 1.65fr); gap: 24px; margin-top: 28px; align-items: start; }
+    .sidebar { display: grid; gap: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .side-panel { padding: 23px; }
+    .panel-heading { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .icon-box { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--soft); color: var(--accent); flex: none; }
+    .icon-box .icon { width: 19px; height: 19px; }
+    h2 { font-size: 23px; line-height: 1.25; font-weight: 740; letter-spacing: -.045em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; background: var(--chip); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .skill-caption, .school-detail { color: var(--muted); font-size: 14px; }
+    .skill-caption { margin-top: 15px; }
+    .skills-toggle {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 10px;
+      padding: 6px 0; border: 0; background: none; color: var(--accent);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .skills-toggle:hover { text-decoration: underline; }
+    .skills-toggle .icon { width: 16px; height: 16px; transition: transform .32s cubic-bezier(.22,1,.36,1); }
+    .skills-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .skills-content { padding-top: 12px; border-top: 1px solid var(--line); }
+    .skill-group + .skill-group { margin-top: 15px; }
+    .skill-group h3 { font-size: 14px; color: var(--accent); margin-bottom: 7px; font-weight: 700; }
+    .less-button {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 16px;
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .less-button:hover { border-color: var(--accent); }
+    .less-button .icon { width: 16px; height: 16px; transform: rotate(180deg); }
+    .reveal { overflow: hidden; }
+    .reveal[hidden] { display: none; }
+    .reveal-content { display: flow-root; }
+    .school-name { font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
+    .school-detail { margin-top: 5px; }
+    .school-year { display: inline-block; color: var(--accent); background: var(--soft); border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 700; margin-top: 13px; }
+    .social { display: flex; flex-wrap: wrap; gap: 12px; }
+    .social a { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; font-size: 14px; font-weight: 650; color: var(--muted); }
+    .social .icon { width: 17px; height: 17px; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 15px; }
+    .section-title h2 { font-size: 29px; }
+    .count { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; }
+    .projects { display: grid; gap: 12px; }
+    .project { overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+    .project:hover, .project[open] { border-color: var(--accent); }
+    .project summary { list-style: none; display: flex; align-items: flex-start; gap: 14px; padding: 19px; cursor: pointer; }
+    .project-overview { display: block; flex: 1; min-width: 0; }
+    .project-brief { display: block; margin: 5px 0 11px; font-size: 15px; color: var(--muted); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project-tags .chip { font-size: 12px; padding: 3px 9px; }
+    .project-action { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 700; }
+    .project-action .chevron { width: 23px; height: 23px; margin: 0; }
+    .project summary:hover .project-action { text-decoration: underline; }
+    .project-action .when-open { display: none; }
+    .project[open]:not(.is-closing) .when-open { display: inline; }
+    .project[open]:not(.is-closing) .when-closed { display: none; }
+    .project summary::-webkit-details-marker { display: none; }
+    .project summary:focus-visible { outline-offset: -4px; border-radius: 16px; }
+    .project-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+    .project-icon .icon { width: 24px; height: 24px; }
+    .stivan { background: #d9f4e9; color: #126249; }
+    .think { background: #e9e4fc; color: #5e45a3; }
+    .bike { background: #ffead6; color: #895019; }
+    .project-name { display: block; font-size: 19px; font-weight: 730; letter-spacing: -.035em; line-height: 1.3; }
+    .project-type { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .chevron { margin-left: auto; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); flex: none; }
+    .chevron .icon { width: 16px; height: 16px; transition: transform .32s cubic-bezier(.22,1,.36,1); }
+    .project[open] .chevron .icon { transform: rotate(180deg); }
+    .project.is-closing .chevron .icon { transform: rotate(0); }
+    .project-body { border-top: 1px solid var(--line); padding: 17px 20px 20px; }
+    .project-body p { color: var(--muted); font-size: 15px; }
+    .project-body h3 { font-size: 15px; color: var(--accent); margin: 15px 0 5px; font-weight: 700; }
+    .project-body h3:first-child { margin-top: 0; }
+    .project-body ul { color: var(--muted); font-size: 15px; margin: 5px 0 0; padding-left: 21px; }
+    .project-body li + li { margin-top: 4px; }
+    .project-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .tech-label { display: block; margin: 15px 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; font-weight: 750; color: var(--accent); }
+    .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 680; font-size: 14px; margin-top: 14px; }
+    .project-link .icon { width: 15px; height: 15px; }
+    .project-link:hover { text-decoration: underline; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 25px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .wrap { width: min(100% - 40px, 1120px); }
+      .hero { grid-template-columns: 1.4fr .8fr; min-height: 320px; }
+      .hero-copy { padding: 30px 0 30px 28px; }
+      .content-grid { grid-template-columns: minmax(205px, .8fr) minmax(0, 1.5fr); gap: 16px; }
+      .side-panel { padding: 17px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-inner { min-height: 64px; }
+      .header-actions { gap: 10px; }
+      .nav { gap: 12px; }
+      .nav a { font-size: 13px; }
+      .brand { font-size: 17px; gap: 8px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      main { padding: 18px 0 28px; }
+      .hero { grid-template-columns: 1fr; border-radius: 22px; }
+      .hero-copy { padding: 25px 23px 0; }
+      h1 { font-size: clamp(37px, 9vw, 54px); margin-top: 15px; }
+      .intro { font-size: 15px; }
+      .hero-art { max-width: 220px; margin: 0 auto 10px; }
+      .terminal-code { font-size: 31px; }
+      .art-label { font-size: 8px; }
+      .content-grid { grid-template-columns: 1fr; margin-top: 20px; gap: 23px; }
+      .sidebar { grid-template-columns: 1fr; gap: 10px; }
+      .contact-panel { grid-column: 1 / -1; }
+      .panel-heading { gap: 8px; margin-bottom: 12px; }
+      .panel-heading h2 { font-size: 19px; }
+      .icon-box { width: 30px; height: 30px; }
+      .section-title h2 { font-size: 25px; }
+    }
+    @media (max-width: 390px) {
+      .header-inner, .header-actions { gap: 7px; }
+      .brand { gap: 6px; font-size: 16px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav { gap: 7px; }
+      .nav a { font-size: 12px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .project summary { padding: 13px; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 3v5c4 3 8 3 12 0v-5m4-3v7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 1)"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 0v6h5M8 13h7m-7 4h7"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-9 5 9H5m10-9h3l1 9M8 7h4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m8 0v5H5V6h5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="Vamshi Deepak Bachu, home">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <span>Vamshi<span style="color:var(--accent)">.</span>dev</span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a></nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" id="about" aria-labelledby="profile-name">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Developer profile</div>
+        <h1 id="profile-name">Vamshi Deepak<br>Bachu</h1>
+        <p class="role">Aspiring Software Engineer | Full Stack Developer</p>
+        <p class="intro">I'm a software developer who enjoys turning complex problems into practical, scalable solutions. From building full-stack applications to exploring AI-powered technologies, I love experimenting with ideas, learning new tools, and creating software that makes a difference.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore projects <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary" id="email-me" href="mailto:vamshideepakbachu@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+          <a class="btn btn-secondary" href="https://drive.google.com/file/d/1q0aEkC0FvKVJAlFSgnSVdjr2w3cwanAr/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg> View Resume</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="orbit" viewBox="0 0 400 400" fill="none">
+          <g stroke="#8ed5bf" stroke-width="1">
+            <circle cx="200" cy="200" r="153" opacity=".34"/>
+            <circle cx="200" cy="200" r="122" opacity=".5" stroke-dasharray="3 6"/>
+            <circle cx="200" cy="200" r="88" opacity=".35"/>
+            <ellipse cx="200" cy="200" rx="174" ry="65" transform="rotate(-34 200 200)" opacity=".5"/>
+            <path d="M200 30v15m0 310v15M30 200h15m310 0h15" opacity=".45"/>
+          </g>
+          <g fill="#a5efd3"><circle cx="91" cy="92" r="5"/><circle cx="321" cy="293" r="4"/><circle cx="298" cy="128" r="3"/></g>
+          <g fill="#a5efd3" opacity=".65"><rect x="57" y="239" width="5" height="5" rx="1" transform="rotate(25 57 239)"/><rect x="330" y="85" width="5" height="5" rx="1"/></g>
+        </svg>
+        <div class="terminal"><div class="terminal-top"><i></i><i></i><i></i></div><div class="terminal-code">&lt;/&gt;</div></div>
+        <span class="art-label">BUILD / SHIP</span>
+      </div>
+    </section>
+    <div class="content-grid">
+      <aside class="sidebar" aria-label="Profile details">
+        <section class="panel side-panel">
+          <div class="panel-heading"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h2>Core skills</h2></div>
+          <div class="chips"><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">React.js</span></div>
+          <p class="skill-caption">Also experienced with Node.js, Python, SQL and MongoDB.</p>
+          <button class="skills-toggle" id="skills-toggle" type="button" aria-expanded="false" aria-controls="all-skills">
+            Explore All Skills <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </button>
+          <div class="reveal" id="all-skills" hidden>
+            <div class="reveal-content skills-content">
+              <div class="skill-group"><h3>Programming</h3><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span></div></div>
+              <div class="skill-group"><h3>Web Development</h3><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Flask</span><span class="chip">REST APIs</span></div></div>
+              <div class="skill-group"><h3>Databases</h3><div class="chips"><span class="chip">SQL</span><span class="chip">MongoDB</span></div></div>
+              <div class="skill-group"><h3>AI/ML</h3><div class="chips"><span class="chip">RAG</span><span class="chip">NLP</span><span class="chip">LLM Applications</span><span class="chip">Prompt Engineering</span></div></div>
+              <div class="skill-group"><h3>Core Concepts</h3><div class="chips"><span class="chip">Data Structures and Algorithms</span><span class="chip">Object-Oriented Programming</span></div></div>
+              <div class="skill-group"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Postman</span></div></div>
+              <div class="skill-group"><h3>Cloud</h3><div class="chips"><span class="chip">AWS Fundamentals</span></div></div>
+              <button class="less-button" id="skills-less" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> View Less</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel side-panel">
+          <div class="panel-heading"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span><h2>Education</h2></div>
+          <p class="school-name">B.Tech CSE, KMIT</p>
+          <p class="school-detail">Keshav Memorial Institute of Technology<br>Hyderabad, India</p>
+          <span class="school-year">Expected 2027</span>
+        </section>
+        <section class="panel side-panel contact-panel">
+          <div class="panel-heading"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><h2>Connect</h2></div>
+          <div class="social">
+            <a href="https://github.com/vamshi-deepak" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a href="https://linkedin.com/in/vamshi-deepak-bachu" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </section>
+      </aside>
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-title"><h2 id="projects-heading">Project showcase</h2><span class="count">03 PROJECTS</span></div>
+        <div class="projects">
+          <details class="panel project">
+            <summary>
+              <span class="project-icon stivan"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <span class="project-overview">
+                <span class="project-name">STIVAN</span>
+                <span class="project-brief">An AI startup idea validator that evaluates ideas and suggests improvements.</span>
+                <span class="project-tags"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">Google Gemini API</span></span>
+                <span class="project-action"><span class="when-closed">View Details</span><span class="when-open">Hide Details</span><span class="chevron"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></span>
+              </span>
+            </summary>
+            <div class="reveal"><div class="project-body reveal-content">
+              <h3>Project overview</h3>
+              <p>STIVAN helps users assess submitted startup ideas through AI-generated evaluations and actionable suggestions.</p>
+              <h3>Problem addressed</h3>
+              <p>Early-stage ideas can be difficult to evaluate. STIVAN helps users spot weaknesses and identify opportunities to improve their ideas.</p>
+              <h3>Key features</h3>
+              <ul><li>Submit startup ideas for evaluation.</li><li>Analyze ideas using the Google Gemini API.</li><li>Generate an evaluation score.</li><li>Identify potential flaws and weaknesses.</li><li>Provide suggestions for improvement.</li></ul>
+              <h3>Technology stack</h3>
+              <div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">Google Gemini API</span></div>
+              <h3>My contribution</h3>
+              <p>I primarily developed the frontend, integrated it with the backend, and connected the backend to the Gemini API.</p>
+              <div class="project-controls">
+                <button class="less-button project-less" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> Show Less</button>
+                <a class="project-link" href="https://stivan-frontend-uv9g.onrender.com/" target="_blank" rel="noopener noreferrer">Visit deployment <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div></div>
+          </details>
+          <details class="panel project">
+            <summary>
+              <span class="project-icon think"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+              <span class="project-overview">
+                <span class="project-name">ThinkBrief</span>
+                <span class="project-brief">An AI document summarization platform for lengthy documents and research papers.</span>
+                <span class="project-tags"><span class="chip">React.js</span><span class="chip">Flask</span><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">Flan-T5</span><span class="chip">JavaScript</span><span class="chip">CSS</span></span>
+                <span class="project-action"><span class="when-closed">View Details</span><span class="when-open">Hide Details</span><span class="chevron"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></span>
+              </span>
+            </summary>
+            <div class="reveal"><div class="project-body reveal-content">
+              <h3>Project overview</h3>
+              <p>ThinkBrief processes uploaded documents and generates concise summaries using Retrieval-Augmented Generation (RAG).</p>
+              <h3>Problem addressed</h3>
+              <p>Long documents and research papers take time to read. Concise summaries help users understand their contents more efficiently.</p>
+              <h3>Key features</h3>
+              <ul><li>Upload PDF, Word and TXT documents.</li><li>Process uploaded documents.</li><li>Generate concise summaries using RAG.</li></ul>
+              <h3>Technology stack</h3>
+              <div class="chips"><span class="chip">React.js</span><span class="chip">Flask</span><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">Flan-T5</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
+              <h3>My contribution</h3>
+              <p>I built React components for document uploads and summary display and helped implement the Flask-based RAG pipeline and integrate Flan-T5.</p>
+              <button class="less-button project-less" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> Show Less</button>
+            </div></div>
+          </details>
+          <details class="panel project">
+            <summary>
+              <span class="project-icon bike"><svg class="icon" aria-hidden="true"><use href="#i-bike"/></svg></span>
+              <span class="project-overview">
+                <span class="project-name">Bike Website</span>
+                <span class="project-brief">A web application for listing and selling bikes.</span>
+                <span class="project-tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span></span>
+                <span class="project-action"><span class="when-closed">View Details</span><span class="when-open">Hide Details</span><span class="chevron"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></span>
+              </span>
+            </summary>
+            <div class="reveal"><div class="project-body reveal-content">
+              <h3>Project overview</h3>
+              <p>Bike Website provides a basic platform for listing bikes for sale and managing bike records.</p>
+              <h3>Problem addressed</h3>
+              <p>Bike listings need a consistent way to store and maintain their information. The application supports managing those records in a database.</p>
+              <h3>Key features</h3>
+              <ul><li>List bikes and manage their records.</li><li>Create, view, update and delete bike records.</li><li>Store and manage bike information in a database.</li></ul>
+              <h3>Technology stack</h3>
+              <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span></div>
+              <h3>My contribution</h3>
+              <p>I independently developed the frontend and backend, including CRUD operations and MongoDB integration.</p>
+              <button class="less-button project-less" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> Show Less</button>
+            </div></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <h2 id="contact-title">Email me</h2>
+    <p>Choose an email app, open Gmail, or copy my email address.</p>
+    <input id="contact-address" aria-label="Email address" value="vamshideepakbachu@gmail.com" readonly>
+    <div class="contact-actions">
+      <a class="btn" href="mailto:vamshideepakbachu@gmail.com">Open email app</a>
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vamshideepakbachu%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button class="btn" id="copy-email" type="button">Copy email</button>
+    </div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+    <button class="contact-close" id="contact-close" type="button">Close</button>
+  </dialog>
+  <footer><div class="wrap footer-inner"><span>Vamshi Deepak Bachu</span><span>Developer portfolio</span></div></footer>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    function updateThemeLabel() {
+      const label = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    }
+    updateThemeLabel();
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try { localStorage.setItem('portfolio-theme', theme); } catch {}
+      updateThemeLabel();
+    });
+    const emailLink = document.getElementById('email-me');
+    const contactDialog = document.getElementById('contact-dialog');
+    const address = document.getElementById('contact-address');
+    const copyStatus = document.getElementById('copy-status');
+    emailLink.addEventListener('click', event => {
+      if (typeof contactDialog.showModal !== 'function') return;
+      event.preventDefault();
+      copyStatus.textContent = '';
+      contactDialog.showModal();
+    });
+    document.getElementById('contact-close').addEventListener('click', () => contactDialog.close());
+    contactDialog.addEventListener('close', () => emailLink.focus());
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(address.value);
+        copyStatus.textContent = 'Email address copied.';
+      } catch {
+        address.focus();
+        address.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        copyStatus.textContent = copied ? 'Email address copied.' : 'Address selected. Copy it using your device’s copy command.';
+      }
+    });
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const activeAnimations = new Set();
+
+    // Animate the measured content height, including when a transition is reversed.
+    function createReveal(element, initiallyOpen, show, hide) {
+      const content = element.querySelector('.reveal-content');
+      let expanded = initiallyOpen;
+      let animations = null;
+      function setExpanded(next) {
+        if (next === expanded) return;
+        const height = expanded || animations ? element.getBoundingClientRect().height : 0;
+        const style = animations ? getComputedStyle(content) : null;
+        const opacity = style ? style.opacity : (expanded ? 1 : 0);
+        const transform = style ? style.transform : (expanded ? 'none' : 'translateY(-5px)');
+        if (animations) {
+          animations.forEach(animation => { activeAnimations.delete(animation); animation.cancel(); });
+          animations = null;
+        }
+        expanded = next;
+        show();
+        element.inert = !next;
+        const finish = () => { if (!expanded) hide(); };
+        if (reducedMotion.matches || !element.animate) {
+          finish();
+          return;
+        }
+        const targetHeight = next ? content.offsetHeight : 0;
+        const options = { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' };
+        const current = [
+          element.animate([{ height: height + 'px' }, { height: targetHeight + 'px' }], options),
+          content.animate([
+            { opacity, transform },
+            { opacity: next ? 1 : 0, transform: next ? 'none' : 'translateY(-5px)' }
+          ], options)
+        ];
+        animations = current;
+        current.forEach(animation => activeAnimations.add(animation));
+        Promise.all(current.map(animation => animation.finished)).then(() => {
+          if (animations !== current) return;
+          finish();
+          current.forEach(animation => { activeAnimations.delete(animation); animation.cancel(); });
+          animations = null;
+        }, () => {});
+      }
+      return { setExpanded, isExpanded: () => expanded };
+    }
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) activeAnimations.forEach(animation => animation.finish());
+    });
+
+    const skillsToggle = document.getElementById('skills-toggle');
+    const skillsPanel = document.getElementById('all-skills');
+    const skills = createReveal(skillsPanel, false,
+      () => { skillsPanel.hidden = false; },
+      () => { skillsPanel.hidden = true; });
+    skillsToggle.addEventListener('click', () => {
+      const next = !skills.isExpanded();
+      skillsToggle.setAttribute('aria-expanded', String(next));
+      skills.setExpanded(next);
+    });
+    document.getElementById('skills-less').addEventListener('click', () => {
+      skillsToggle.focus({ preventScroll: true });
+      skillsToggle.click();
+      skillsToggle.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
+
+    // Native details remain usable without JavaScript.
+    const projects = [...document.querySelectorAll('.project')].map(project => {
+      const reveal = createReveal(project.querySelector('.reveal'), project.open,
+        () => { project.open = true; },
+        () => { project.open = false; });
+      return { project, reveal };
+    });
+    projects.forEach(({ project, reveal }) => {
+      const summary = project.querySelector('summary');
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        const next = !reveal.isExpanded();
+        project.classList.toggle('is-closing', !next);
+        reveal.setExpanded(next);
+        if (next) projects.forEach(other => {
+          if (other.project !== project && other.reveal.isExpanded()) {
+            other.project.classList.add('is-closing');
+            other.reveal.setExpanded(false);
+          }
+        });
+      });
+      project.querySelector('.project-less').addEventListener('click', () => {
+        summary.focus({ preventScroll: true });
+        if (reveal.isExpanded()) summary.click();
+        summary.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
